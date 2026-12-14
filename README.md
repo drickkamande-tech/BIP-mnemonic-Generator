@@ -134,7 +134,7 @@ $ bip39-forge start
 ### Option 1 — Git clone (recommended)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/bip39-seed-forge.git
+git clone https://github.com/drickkamande-tech/bip39-seed-forge.git
 cd bip39-seed-forge
 pip install -e .
 ```
@@ -154,13 +154,13 @@ pip install -e .
 ### Option 3 — One-line installer (Linux/macOS)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/bip39-seed-forge/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/drickkamande-tech/bip39-seed-forge/main/install.sh | bash
 ```
 
 ### Option 4 — pip from GitHub
 
 ```bash
-pip install git+https://github.com/YOUR_USERNAME/bip39-seed-forge.git
+pip install git+https://github.com/drickkamande-tech/bip39-seed-forge.git
 ```
 
 ### Option 5 — Docker (zero install)

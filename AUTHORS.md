@@ -11,11 +11,11 @@ This file recognizes everyone who has contributed to the project.
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/drickkamande-tech">
-    <img src="https://avatars.githubusercontent.com/drickkamande-tech?v=4" width="100" alt="Maintainer"/><br>
-    <sub><b>@drickkamande-tech</b></sub>
+  <a href="https://github.com/YOUR_USERNAME">
+    <img src="https://avatars.githubusercontent.com/YOUR_USERNAME?v=4" width="100" alt="Maintainer"/><br>
+    <sub><b>@YOUR_USERNAME</b></sub>
   </a><br>
-  <sub>Creator & Maintainer</sub><br>
+  <sub>Creator &amp; Maintainer</sub><br>
   <sub>🔧 🧪 📖 🔐</sub>
 </td>
 </tr>
@@ -31,35 +31,15 @@ This file recognizes everyone who has contributed to the project.
 
 ## 🌟 Core Contributors
 
-People who have made **significant contributions** (features, large fixes, architecture changes):
+People who have made **significant contributions**:
 
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/CONTRIBUTOR_1">
-    <img src="https://avatars.githubusercontent.com/CONTRIBUTOR_1?v=4" width="80" alt=""/><br>
-    <sub><b>@CONTRIBUTOR_1</b></sub>
-  </a><br>
-  <sub>FEATURE · DESCRIPTION</sub>
-</td>
-<td align="center" width="200">
-  <a href="https://github.com/CONTRIBUTOR_2">
-    <img src="https://avatars.githubusercontent.com/CONTRIBUTOR_2?v=4" width="80" alt=""/><br>
-    <sub><b>@CONTRIBUTOR_2</b></sub>
-  </a><br>
-  <sub>FEATURE · DESCRIPTION</sub>
-</td>
-<td align="center" width="200">
-  <a href="https://github.com/CONTRIBUTOR_3">
-    <img src="https://avatars.githubusercontent.com/CONTRIBUTOR_3?v=4" width="80" alt=""/><br>
-    <sub><b>@CONTRIBUTOR_3</b></sub>
-  </a><br>
-  <sub>FEATURE · DESCRIPTION</sub>
+  <sub><i>No core contributors yet — be the first!</i></sub>
 </td>
 </tr>
 </table>
-
-<!-- Add real contributors here as the project grows -->
 
 ---
 
@@ -68,18 +48,7 @@ People who have made **significant contributions** (features, large fixes, archi
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/DESIGNER_1">
-    <img src="https://avatars.githubusercontent.com/DESIGNER_1?v=4" width="80" alt=""/><br>
-    <sub><b>@DESIGNER_1</b></sub>
-  </a><br>
-  <sub>Banner · Logo · Social preview</sub>
-</td>
-<td align="center" width="200">
-  <a href="https://github.com/DOCS_1">
-    <img src="https://avatars.githubusercontent.com/DOCS_1?v=4" width="80" alt=""/><br>
-    <sub><b>@DOCS_1</b></sub>
-  </a><br>
-  <sub>Manual PDF · README · Guides</sub>
+  <sub><i>No design contributors yet</i></sub>
 </td>
 </tr>
 </table>
@@ -91,11 +60,7 @@ People who have made **significant contributions** (features, large fixes, archi
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/QA_1">
-    <img src="https://avatars.githubusercontent.com/QA_1?v=4" width="80" alt=""/><br>
-    <sub><b>@QA_1</b></sub>
-  </a><br>
-  <sub>Test coverage · Edge cases</sub>
+  <sub><i>No QA contributors yet</i></sub>
 </td>
 </tr>
 </table>
@@ -104,23 +69,10 @@ People who have made **significant contributions** (features, large fixes, archi
 
 ## 🌍 Translators
 
-Contributors who added wordlists or documentation in other languages:
-
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/TRANSLATOR_1">
-    <img src="https://avatars.githubusercontent.com/TRANSLATOR_1?v=4" width="80" alt=""/><br>
-    <sub><b>@TRANSLATOR_1</b></sub>
-  </a><br>
-  <sub>Spanish wordlist</sub>
-</td>
-<td align="center" width="200">
-  <a href="https://github.com/TRANSLATOR_2">
-    <img src="https://avatars.githubusercontent.com/TRANSLATOR_2?v=4" width="80" alt=""/><br>
-    <sub><b>@TRANSLATOR_2</b></sub>
-  </a><br>
-  <sub>Japanese wordlist</sub>
+  <sub><i>No translators yet — languages needed: ES, JP, KR, FR, IT, CZ, PT</i></sub>
 </td>
 </tr>
 </table>
@@ -129,16 +81,10 @@ Contributors who added wordlists or documentation in other languages:
 
 ## 🐛 Bug Hunters
 
-People who reported **significant bugs** or **security issues**:
-
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/HUNTER_1">
-    <img src="https://avatars.githubusercontent.com/HUNTER_1?v=4" width="80" alt=""/><br>
-    <sub><b>@HUNTER_1</b></sub>
-  </a><br>
-  <sub>🔒 Security issue</sub>
+  <sub><i>No bug hunters yet</i></sub>
 </td>
 </tr>
 </table>
@@ -147,16 +93,10 @@ People who reported **significant bugs** or **security issues**:
 
 ## 💡 Ideators
 
-People who proposed **features that were implemented**:
-
 <table>
 <tr>
 <td align="center" width="200">
-  <a href="https://github.com/IDEATOR_1">
-    <img src="https://avatars.githubusercontent.com/IDEATOR_1?v=4" width="80" alt=""/><br>
-    <sub><b>@IDEATOR_1</b></sub>
-  </a><br>
-  <sub>`start` command</sub>
+  <sub><i>No ideators yet</i></sub>
 </td>
 </tr>
 </table>
@@ -164,8 +104,6 @@ People who proposed **features that were implemented**:
 ---
 
 ## 📚 Upstream Projects & References
-
-BIP-39 Seed Forge **stands on the shoulders of giants**. Special thanks to:
 
 ### Standards & Specifications
 
@@ -175,8 +113,6 @@ BIP-39 Seed Forge **stands on the shoulders of giants**. Special thanks to:
   - Author: **Pieter Wuille**
 - **[BIP-44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki)** — Multi-Account Hierarchy
   - Authors: **Marek Palatinus**, **Pavol Rusnak**
-- **[BIP-173](https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki)** — Bech32 SegWit addresses
-  - Authors: **Pieter Wuille**, **Greg Maxwell**
 
 ### Reference Implementations
 
@@ -200,31 +136,16 @@ BIP-39 Seed Forge **stands on the shoulders of giants**. Special thanks to:
 
 ## 🙏 Special Thanks
 
-### Open Source Community
-
 - **[Python Software Foundation](https://www.python.org/)** — for the Python language
 - **[GitHub](https://github.com/)** — for hosting this project
 - **Every open-source maintainer** — whose work makes projects like this possible
-
-### Early Testers
-
-- Everyone who tested pre-release versions and provided feedback
-- Everyone who opened issues, even small ones
-- Everyone who starred the repo
-
-### The Cryptocurrency Community
-
-- The Bitcoin community for 15+ years of innovation
-- The Ethereum community for expanding the ecosystem
-- The hardware wallet manufacturers (Ledger, Trezor, Coldcard) for making BIP-39 accessible
+- **Everyone who starred, tested, or reported issues**
 
 ---
 
 ## 🤝 How to Become an Author
 
 We recognize **all forms of contribution** — not just code.
-
-### Ways to contribute
 
 | Type | Recognition |
 |------|-------------|
@@ -238,36 +159,9 @@ We recognize **all forms of contribution** — not just code.
 | 🧪 **Testing** | Added to **Testing & QA** |
 | ⭐ **Star / Share** | Eternal gratitude ❤️ |
 
-### Contribution criteria
+### To add yourself
 
-**Significant** contributions (added to this file):
-
-- ✅ Feature implementation (>50 lines)
-- ✅ Bug fix (non-trivial)
-- ✅ Documentation (>100 lines, or significant rewrite)
-- ✅ Design (logo, banner, social preview)
-- ✅ Translation (full wordlist or README)
-- ✅ Test coverage increase
-- ✅ Security disclosure (valid)
-
-**Small** contributions (mentioned in CHANGELOG but not this file):
-
-- Single-line typo fixes
-- Minor documentation tweaks
-- One-line bug fixes
-- Suggestions that were not implemented
-
----
-
-## 📝 How to Add Yourself
-
-When making a contribution, you can:
-
-1. **Add yourself** to `AUTHORS.md` in your PR
-2. **Or** ask the maintainer to add you (open an issue)
-3. **Or** simply contribute — the maintainer will add you after merge
-
-**Format:**
+Include the `AUTHORS.md` update in your PR:
 
 ```html
 <td align="center" width="200">

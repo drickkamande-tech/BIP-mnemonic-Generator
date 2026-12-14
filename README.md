@@ -18,9 +18,24 @@
 
 ---
 
-## 📝 Short Description
+> ⚠️ **[Read the WARNING first](WARNING.md)** — this tool is for **educational use only**.
+> **Do NOT use it for real funds.** The authors are **not responsible** for any loss.
 
-> **BIP-39 Seed Forge** is a fully automated terminal tool that generates valid **BIP-39 mnemonic seed phrases** in **12, 15, 18, 21, or 24 words**. It follows the official Bitcoin BIP-39 standard: OS-sourced entropy → SHA-256 checksum → 11-bit slicing → wordlist lookup → self-verification. Every phrase is mathematically valid, checksum-verified, and displayed prominently in the terminal. Zero third-party dependencies, zero prompts, zero limits.
+---
+
+## 📖 About
+
+**BIP-39 Seed Forge** is a terminal tool that generates **valid BIP-39 mnemonic seed phrases** — 12, 15, 18, 21, or 24 words — following the official Bitcoin BIP-39 standard.
+
+One command runs the entire cryptographic pipeline:
+
+```
+secrets.token_bytes()  →  SHA-256 checksum  →  11-bit slicing
+                       →  BIP-39 wordlist    →  self-verification
+                       →  big, clear display
+```
+
+**Zero third-party dependencies. Python 3.8+. Fully automated.**
 
 **Perfect for:** developers, security researchers, CTF players, students learning cryptography, and anyone building wallets.
 
@@ -286,14 +301,19 @@ All tests pass. Covers:
 
 ## 🤝 Contributing
 
-**We welcome contributions!** See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
+**We welcome contributions!** See **[CONTRIBUTING.md](CONTRIBUTING.md)** for full guidelines.
+
+- 👥 **[AUTHORS.md](AUTHORS.md)** — people who built this
+- 🤝 **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — community guidelines
+- 🔒 **[SECURITY.md](SECURITY.md)** — vulnerability disclosure
+- ⚠️ **[WARNING.md](WARNING.md)** — legal disclaimer
 
 Quick version:
 
 ```bash
 # 1. Fork the repo
 # 2. Clone your fork
-git clone https://github.com/drickkamande-tech /bip39-seed-forge.git
+git clone https://github.com/drickkamande-tech/bip39-seed-forge.git
 
 # 3. Create a feature branch
 git checkout -b feature/my-new-feature
@@ -309,7 +329,7 @@ git push origin feature/my-new-feature
 ```
 
 **Ways to contribute:**
-- 🐛 Report bugs → [open an issue]
+- 🐛 Report bugs → [open an issue](https://github.com/drickkamande-tech/bip39-seed-forge/issues)
 - ✨ Add features (BIP-32, BIP-44, multilingual wordlists)
 - 📚 Improve docs
 - 🧪 Add tests
@@ -365,7 +385,7 @@ You can use, modify, and distribute freely. Attribution appreciated.
 
 **⭐ Found this useful? Star the repo!**
 
-[Report Bug](https://github.com/drickkamande-tech/bip39-seed-forge/issues) · [Request Feature](https://github.com/drickkamande-tech/bip39-seed-forge/issues) · [Discussions](https://github.com/drickkamande-tech/bip39-seed-forge/discussions)
+[Report Bug](https://github.com/drickkamande-tech/bip39-seed-forge/issues) · [Request Feature](https://github.com/drickkamande/bip39-seed-forge/issues) · [Discussions](https://github.com/drickkamande-tech/bip39-seed-forge/discussions)
 
 Made with ❤️ and zero dependencies.
 

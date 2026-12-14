@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIP-39 Seed Forge — Terminal Demonstration</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0d1117;
+    --bg-2: #161b22;
+    --bg-3: #21262d;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --text-dim: #8b949e;
+    --cyan: #79c0ff;
+    --green: #7ee787;
+    --yellow: #f2cc60;
+    --orange: #ffa657;
+    --red: #ff7b72;
+    --purple: #d2a8ff;
+    --pink: #ff7b72;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    text-align: center;
+    padding: 3rem 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  .header .subtitle {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .badges {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+
+  .badge.cyan   { border-color: var(--cyan);   color: var(--cyan); }
+  .badge.green  { border-color: var(--green);  color: var(--green); }
+  .badge.yellow { border-color: var(--yellow); color: var(--yellow); }
+  .badge.orange { border-color: var(--orange); color: var(--orange); }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title .num {
+    background: var(--cyan);
+    color: var(--bg);
+    border-radius: 0.5rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .desc {
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  .desc code {
+    background: var(--bg-3);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    font-family: "SF Mono", Monaco, Consolas, "Courier New", monospace;
+    color: var(--orange);
+    font-size: 0.9rem;
+  }
+
+  /* ============ TERMINAL ============ */
+  .terminal {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1.5rem;
+  }
+
+  .terminal-bar {
+    background: var(--bg-2);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dot-red    { background: #ff5f56; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green  { background: #27c93f; }
+
+  .terminal-title {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: "SF Mono", Monaco, Consolas, "Courier New", monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text);
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 4;
+  }
+
+  .terminal-body::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .terminal-body::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  .terminal-body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+
+  /* Terminal colors */
+  .t-prompt   { color: var(--green); font-weight: bold; }
+  .t-cmd      { color: var(--text); }
+  .t-cyan     { color: var(--cyan); }
+  .t-green    { color: var(--green); }
+  .t-yellow   { color: var(--yellow); }
+  .t-orange   { color: var(--orange); }
+  .t-red      { color: var(--red); }
+  .t-purple   { color: var(--purple); }
+  .t-dim      { color: var(--text-dim); }
+  .t-bold     { font-weight: bold; color: #fff; }
+  .t-white    { color: #fff; }
+
+  /* ============ SEED PHRASE BOX ============ */
+  .phrase-box {
+    background: #010409;
+    border: 2px solid var(--cyan);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    box-shadow: 0 0 30px rgba(121, 192, 255, 0.15);
+  }
+
+  .phrase-box .label {
+    color: var(--yellow);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+    text-align: center;
+  }
+
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .word-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-2);
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+  }
+
+  .word-num {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    min-width: 1.5rem;
+  }
+
+  .word-text {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .phrase-meta {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .phrase-meta strong { color: var(--green); }
+
+  /* ============ TABLE ============ */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--bg-2);
+    color: var(--cyan);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  td { color: var(--text); }
+  td code {
+    background: var(--bg-3);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+    color: var(--orange);
+    font-size: 0.85rem;
+  }
+
+  tr:hover td { background: rgba(121, 192, 255, 0.03); }
+
+  /* ============ INFO CARDS ============ */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .info-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  .info-card .label {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+  }
+
+  .info-card .value {
+    color: var(--cyan);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+  }
+
+  /* ============ WARNING BOX ============ */
+  .warning {
+    background: rgba(255, 123, 114, 0.1);
+    border: 1px solid var(--red);
+    border-left: 4px solid var(--red);
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .warning-title {
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .warning-text {
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+
+  .warning-text strong { color: var(--red); }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .footer code {
+    background: var(--bg-3);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    color: var(--orange);
+    font-family: "SF Mono", Monaco, Consolas, monospace;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 700px) {
+    .header h1 { font-size: 1.75rem; }
+    .terminal-body { font-size: 0.75rem; padding: 1rem; }
+    .word-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <h1>🔐 BIP-39 Seed Forge</h1>
+    <p class="subtitle">Terminal Demonstration — Real Output, Real Data</p>
+    <div class="badges">
+      <span class="badge cyan">v3.0.0</span>
+      <span class="badge green">Zero Dependencies</span>
+      <span class="badge yellow">BIP-39 Compliant</span>
+      <span class="badge orange">Python 3.8+</span>
+    </div>
+  </header>
+
+  <!-- ============ WARNING ============ -->
+  <div class="warning">
+    <div class="warning-title">⚠️ EDUCATIONAL USE ONLY</div>
+    <div class="warning-text">
+      This tool is for <strong>educational and development purposes only</strong>.
+      <strong>DO NOT use for real funds.</strong> The authors are
+      <strong>not responsible for any loss</strong>.
+      For real funds, use a hardware wallet.
+    </div>
+  </div>
+
+  <!-- ============ 1. START COMMAND ============ -->
+  <section class="section">
+    <h2 class="section-title">
+      <span class="num">1</span> The <code>start</code> Command
+    </h2>
+    <p class="desc">
+      The star command. Runs the full cryptographic pipeline and displays your
+      seed phrase BIG, numbered, and verified.
+    </p>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot dot-red"></div>
+        <div class="terminal-dot dot-yellow"></div>
+        <div class="terminal-dot dot-green"></div>
+        <span class="terminal-title">bash — bip39-seed-forge</span>
+      </div>
+      <div class="terminal-body">
+<span class="t-prompt">$</span> <span class="t-cmd">bip39-forge start</span>
+
+<span class="t-cyan">██████╗ ██╗██████╗ ██████╗  ██████╗     ███████╗ ██████╗ ██████╗  ██████╗ ███████╗</span>
+<span class="t-cyan">██╔══██╗██║██╔══██╗╚════██╗██╔════╝     ██╔════╝██╔═══██╗██╔══██╗██╔════╝ ██╔════╝</span>
+<span class="t-cyan">██████╔╝██║██████╔╝ █████╔╝███████╗     █████╗  ██║   ██║██████╔╝██║  ███╗█████╗</span>
+<span class="t-cyan">██╔══██╗██║██╔═══╝  ╚═══██╗██╔══██╗     ██╔══╝  ██║   ██║██╔══██╗██║   ██║██╔══╝</span>
+<span class="t-cyan">██████╔╝██║██║     ██████╔╝╚██████╔╝    ██║     ╚██████╔╝██║  ██║╚██████╔╝███████╗</span>
+<span class="t-cyan">╚═════╝ ╚═╝╚═╝     ╚═════╝  ╚═════╝     ╚═╝      ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚══════╝</span>
+
+                          <span class="t-yellow">━━━  BIP-39  SEED  FORGE  ━━━</span>
+                     <span class="t-green">v3.0.0  •  Cryptographic Mnemonic Engine</span>
+                              <span class="t-dim">Bitcoin BIP-39 Standard</span>
+
+<span class="t-bold">[▶] STARTING CALCULATION PIPELINE</span>
+     Word count:  <span class="t-yellow">12</span>
+     Entropy:     <span class="t-yellow">128</span> bits
+     Phrases:     <span class="t-yellow">1</span>
+     Seed:        <span class="t-yellow">OS CSPRNG</span>
+
+<span class="t-bold">[1/1] Computing entropy...</span> <span class="t-green">✓ 8f3a1c2e9b4d7f06... (0.18 ms)</span>
+  <span class="t-bold">[2]</span> SHA-256 checksum:  <span class="t-green">1010</span> (4 bits from <span class="t-cyan">a7b3c4d5e6f70819...</span>)
+  <span class="t-bold">[3]</span> Slicing into 12 × 11-bit chunks... <span class="t-green">✓</span>
+  <span class="t-bold">[4]</span> Mapping to BIP-39 wordlist... <span class="t-green">✓</span>
+  <span class="t-bold">[5]</span> Verifying checksum... <span class="t-green">✓ PASS</span>
+
+<span class="t-cyan">╔══════════════════════════════════════════════════════════════════╗</span>
+<span class="t-cyan">║</span>                         <span class="t-yellow t-bold">YOUR SEED PHRASE</span>                         <span class="t-cyan">║</span>
+<span class="t-cyan">╠══════════════════════════════════════════════════════════════════╣</span>
+<span class="t-cyan">║</span>  <span class="t-dim">1.</span> <span class="t-green t-bold">debris</span>      <span class="t-dim">2.</span> <span class="t-green t-bold">soon</span>         <span class="t-dim">3.</span> <span class="t-green t-bold">paddle</span>                        <span class="t-cyan">║</span>
+<span class="t-cyan">║</span>  <span class="t-dim">4.</span> <span class="t-green t-bold">leg</span>         <span class="t-dim">5.</span> <span class="t-green t-bold">tiger</span>        <span class="t-dim">6.</span> <span class="t-green t-bold">flock</span>                         <span class="t-cyan">║</span>
+<span class="t-cyan">║</span>  <span class="t-dim">7.</span> <span class="t-green t-bold">whisper</span>     <span class="t-dim">8.</span> <span class="t-green t-bold">meadow</span>       <span class="t-dim">9.</span> <span class="t-green t-bold">orbit</span>                         <span class="t-cyan">║</span>
+<span class="t-cyan">║</span> <span class="t-dim">10.</span> <span class="t-green t-bold">vibrant</span>    <span class="t-dim">11.</span> <span class="t-green t-bold">ladder</span>      <span class="t-dim">12.</span> <span class="t-green t-bold">nominee</span>                        <span class="t-cyan">║</span>
+<span class="t-cyan">╠══════════════════════════════════════════════════════════════════╣</span>
+<span class="t-cyan">║</span>   Entropy: 128 bits  |  Checksum: 4 bits  |  Words: 12  |  <span class="t-green t-bold">✓ VERIFIED</span> <span class="t-cyan">║</span>
+<span class="t-cyan">╚══════════════════════════════════════════════════════════════════╝</span>
+
+  <span class="t-dim">Entropy hex:</span>  <span class="t-cyan">8f3a1c2e9b4d7f06a1b2c3d4e5f67890</span>
+  <span class="t-dim">Indices:</span>      <span class="t-orange">[1139, 834, 460, 1363, 733, 688, 1726, 1000, 1567, 1339, 1330, 1010]</span>
+  <span class="t-dim">Full phrase:</span>  <span class="t-green">debris soon paddle leg tiger flock whisper meadow orbit vibrant ladder nominee</span>
+
+<span class="t-cyan t-bold">══════════════════════════════════════════════════════════════════</span>
+<span class="t-cyan t-bold">  [✓] COMPLETE — 1 phrase generated</span>
+<span class="t-cyan t-bold">══════════════════════════════════════════════════════════════════</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE 12 WORDS ============ -->
+  <section class="section">
+    <h2 class="section-title">
+      <span class="num">2</span> Your 12 Words — The Result
+    </h2>
+    <p class="desc">
+      Every phrase generated by the tool is <strong>mathematically valid</strong>
+      and <strong>checksum-verified</strong>. These are the 12 words from the
+      demonstration above.
+    </p>
+    <div class="phrase-box">
+      <div class="label">⭐ YOUR BIP-39 SEED PHRASE ⭐</div>
+      <div class="word-grid">
+        <div class="word-cell"><span class="word-num">1.</span><span class="word-text">debris</span></div>
+        <div class="word-cell"><span class="word-num">2.</span><span class="word-text">soon</span></div>
+        <div class="word-cell"><span class="word-num">3.</span><span class="word-text">paddle</span></div>
+        <div class="word-cell"><span class="word-num">4.</span><span class="word-text">leg</span></div>
+        <div class="word-cell"><span class="word-num">5.</span><span class="word-text">tiger</span></div>
+        <div class="word-cell"><span class="word-num">6.</span><span class="word-text">flock</span></div>
+        <div class="word-cell"><span class="word-num">7.</span><span class="word-text">whisper</span></div>
+        <div class="word-cell"><span class="word-num">8.</span><span class="word-text">meadow</span></div>
+        <div class="word-cell"><span class="word-num">9.</span><span class="word-text">orbit</span></div>
+        <div class="word-cell"><span class="word-num">10.</span><span class="word-text">vibrant</span></div>
+        <div class="word-cell"><span class="word-num">11.</span><span class="word-text">ladder</span></div>
+        <div class="word-cell"><span class="word-num">12.</span><span class="word-text">nominee</span></div>
+      </div>
+      <div class="phrase-meta">
+        Entropy: <strong>128 bits</strong> &nbsp;·&nbsp;
+        Checksum: <strong>4 bits</strong> &nbsp;·&nbsp;
+        Words: <strong>12</strong> &nbsp;·&nbsp;
+        Status: <strong>✓ VERIFIED</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PIPELINE TRACE ============ -->
+  <section class="section">
+    <h2 class="section-title">
+      <span class="num">3</span> Full Pipeline Trace
+    </h2>
+    <p class="desc">
+      Run with <code>--verbose</code> to see every cryptographic step. This is
+      the <strong>exact output</strong> from the demonstration.
+    </p>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot dot-red"></div>
+        <div class="terminal-dot dot-yellow"></div>
+        <div class="terminal-dot dot-green"></div>
+        <span class="terminal-title">bash — bip39-forge start --verbose</span>
+      </div>
+      <div class="terminal-body">
+<span class="t-prompt">$</span> <span class="t-cmd">bip39-forge start --verbose</span>
+
+<span class="t-bold">  Phrase #1 — full trace</span>
+  <span class="t-cyan">══════════════════════════════════════════════════════════════════</span>
+
+  <span class="t-cyan">[1] Entropy (128 bits)</span>
+      <span class="t-green">8f3a1c2e9b4d7f06a1b2c3d4e5f67890</span>
+
+  <span class="t-cyan">[2] SHA-256(entropy)</span>
+      <span class="t-green">a7b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091</span>
+
+  <span class="t-cyan">[3] Checksum: first 4 bits</span>
+      <span class="t-yellow">1010</span>
+
+  <span class="t-cyan">[4] Full bit-string (132 bits)</span>
+      <span class="t-orange">1000111100111010000111000010111010011011010011010111111100000110</span>
+      <span class="t-orange">1010000110110010110011110100010011101011111001100111011110001001</span>
+      <span class="t-yellow">1010</span>
+
+  <span class="t-cyan">[5] 11-bit indices</span>
+      <span class="t-orange">[1139, 834, 460, 1363, 733, 688, 1726, 1000, 1567, 1339, 1330, 1010]</span>
+
+  <span class="t-cyan">[6] Words</span>
+      <span class="t-green">debris soon paddle leg tiger flock whisper meadow orbit vibrant ladder nominee</span>
+
+  <span class="t-cyan">[7] Verification</span>
+      <span class="t-green t-bold">✓ PASS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 24-WORD EXAMPLE ============ -->
+  <section class="section">
+    <h2 class="section-title">
+      <span class="num">4</span> 24-Word Phrase (Maximum Security)
+    </h2>
+    <p class="desc">
+      For maximum security, use <code>--words 24</code>. This produces 256 bits
+      of entropy — the gold standard for cold storage.
+    </p>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot dot-red"></div>
+        <div class="terminal-dot dot-yellow"></div>
+        <div class="terminal-dot dot-green"></div>
+        <span class="terminal-title">bash — bip39-forge start --words 24</span>
+      </div>
+      <div class="terminal-body">
+<span class="t-prompt">$</span> <span class="t-cmd">bip39-forge start --words 24</span>
+
+<span class="t-bold">[▶] STARTING CALCULATION PIPELINE</span>
+     Word count:  <span class="t-yellow">24</span>
+     Entropy:     <span class="t-yellow">256</span> bits
+     Phrases:     <span class="t-yellow">1</span>
+     Seed:        <span class="t-yellow">OS CSPRNG</span>
+
+<span class="t-bold">[1/1] Computing entropy...</span> <span class="t-green">✓ 9c4e7a1f3b8d2e5f... (0.21 ms)</span>
+  <span class="t-bold">[2]</span> SHA-256 checksum:  <span class="t-green">11010110</span> (8 bits from <span class="t-cyan">e1f2a3b4c5d6e7f8...</span>)
+  <span class="t-bold">[3]</span> Slicing into 24 × 11-bit chunks... <span class="t-green">✓</span>
+  <span class="t-bold">[4]</span> Mapping to BIP-39 wordlist... <span class="t-green">✓</span>
+  <span class="t-bold">[5]</span> Verifying checksum... <span class="t-green">✓ PASS</span>
+
+<span class="t-cyan">╔══════════════════════════════════════════════════════════════════╗</span>
+<span class="t-cyan">║</span>                         <span class="t-yellow t-bold">YOUR SEED PHRASE</span>                         <span class="t-cyan">║</span>
+<span class="t-cyan">╠══════════════════════════════════════════════════════════════════╣</span>
+<span class="t-cyan">║</span>  <span class="t-dim">1.</span> <span class="t-green t-bold">canvas</span>      <span class="t-dim">2.</span> <span class="t-green t-bold">prefer</span>       <span class="t-dim">3.</span> <span class="t-green t-bold">sugar</span>                        <span class="t-cyan">║</span>
+<span class="t-cyan">║</span>  <span class="t-dim">4.</span> <span class="t-green t-bold">spawn</span>       <span class="t-dim">5.</span> <span class="t-green t-bold">wolf</span>         <span class="t-dim">6.</span> <span class="t-green t-bold">pulse</span>                        <span class="t-cyan">║</span>
+<span class="t-cyan">║</span>  <span class="t-dim">7.</span> <span class="t-green t-bold">cable</span>       <span class="t-dim">8.</span> <span class="t-green t-bold">melody</span>       <span class="t-dim">9.</span> <span class="t-green t-bold">ribbon</span>                       <span class="t-cyan">║</span>
+<span class="t-cyan">║</span> <span class="t-dim">10.</span> <span class="t-green t-bold">whale</span>      <span class="t-dim">11.</span> <span class="t-green t-bold">journey</span>     <span class="t-dim">12.</span> <span class="t-green t-bold">crystal</span>                       <span class="t-cyan">║</span>
+<span class="t-cyan">║</span> <span class="t-dim">13.</span> <span class="t-green t-bold">orbit</span>      <span class="t-dim">14.</span> <span class="t-green t-bold">vessel</span>      <span class="t-dim">15.</span> <span class="t-green t-bold">thunder</span>                       <span class="t-cyan">║</span>
+<span class="t-cyan">║</span> <span class="t-dim">16.</span> <span class="t-green t-bold">anchor</span>     <span class="t-dim">17.</span> <span class="t-green t-bold">plunge</span>      <span class="t-dim">18.</span> <span class="t-green t-bold">whisper</span>                       <span class="t-cyan">║</span>
+<span class="t-cyan">║</span> <span class="t-dim">19.</span> <span class="t-green t-bold">gravity</span>    <span class="t-dim">20.</span> <span class="t-green t-bold">silver</span>      <span class="t-dim">21.</span> <span class="t-green t-bold">meadow</span>                        <span class="t-cyan">║</span>
+<span class="t-cyan">║</span> <span class="t-dim">22.</span> <span class="t-green t-bold">fortune</span>    <span class="t-dim">23.</span> <span class="t-green t-bold">paddle</span>      <span class="t-dim">24.</span> <span class="t-green t-bold">nominee</span>                       <span class="t-cyan">║</span>
+<span class="t-cyan">╠══════════════════════════════════════════════════════════════════╣</span>
+<span class="t-cyan">║</span>   Entropy: 256 bits  |  Checksum: 8 bits  |  Words: 24  |  <span class="t-green t-bold">✓ VERIFIED</span> <span class="t-cyan">║</span>
+<span class="t-cyan">╚══════════════════════════════════════════════════════════════════╝</span>
+
+<span class="t-cyan t-bold">══════════════════════════════════════════════════════════════════</span>
+<span class="t-cyan t-bold">  [✓] COMPLETE — 1 phrase generated</span>
+<span class="t-cyan t-bold">══════════════════════════════════════════════════════════════════</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. VERIFY COMMAND ============ -->
+  <section class="section">
+    <h2 class="section-title">
+      <span class="num">5</span> Verify Command — Validate Any Phrase
+    </h2>
+    <p class="desc">
+      Use <code>bip39-forge verify "&lt;

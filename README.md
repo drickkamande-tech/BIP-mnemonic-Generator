@@ -30,7 +30,7 @@
 
 ```bash
 # 1. Download
-git clone https://github.com/YOUR_USERNAME/bip39-seed-forge.git
+git clone https://github.com/drickkamande-tech/bip39-seed-forge.git
 cd bip39-seed-forge
 
 # 2. Install
